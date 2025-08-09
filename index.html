@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game HUD Components Table</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #0a0a0a;
+            color: #e0e0e0;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        h1 {
+            color: #4CAF50;
+            margin-bottom: 20px;
+            text-align: center;
+            text-shadow: 0 0 10px rgba(76, 175, 80, 0.5);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            background-color: rgba(20, 20, 30, 0.8);
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(76, 175, 80, 0.3);
+        }
+
+        .description {
+            margin-bottom: 20px;
+            line-height: 1.6;
+            color: #b0b0b0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background-color: rgba(30, 30, 40, 0.7);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: center;
+            border: 1px solid rgba(76, 175, 80, 0.2);
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        th {
+            background-color: rgba(76, 175, 80, 0.2);
+            color: #4CAF50;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        td {
+            color: #e0e0e0;
+            font-size: 14px;
+        }
+
+        tr:hover td {
+            background-color: rgba(76, 175, 80, 0.1);
+        }
+
+        .hud-icon {
+            display: inline-block;
+            width: 30px;
+            height: 30px;
+            margin-right: 10px;
+            vertical-align: middle;
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+        }
+
+        .health-bar {
+            width: 100%;
+            height: 20px;
+            background-color: rgba(255, 0, 0, 0.3);
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .health-fill {
+            height: 100%;
+            width: 75%;
+            background: linear-gradient(90deg, #ff0000, #ff6600);
+            border-radius: 10px;
+            transition: width 0.5s ease;
+        }
+
+        .mana-bar {
+            width: 100%;
+            height: 20px;
+            background-color: rgba(0, 0, 255, 0.3);
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .mana-fill {
+            height: 100%;
+            width: 60%;
+            background: linear-gradient(90deg, #0066ff, #00ccff);
+            border-radius: 10px;
+            transition: width 0.5s ease;
+        }
+
+        .xp-bar {
+            width: 100%;
+            height: 15px;
+            background-color: rgba(255, 215, 0, 0.3);
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .xp-fill {
+            height: 100%;
+            width: 40%;
+            background: linear-gradient(90deg, #ffd700, #ffed4e);
+            border-radius: 10px;
+            transition: width 0.5s ease;
+        }
+
+        .minimap {
+            width: 80px;
+            height: 80px;
+            background-color: rgba(0, 0, 0, 0.7);
+            border: 2px solid #4CAF50;
+            border-radius: 5px;
+            position: relative;
+            margin: 0 auto;
+        }
+
+        .minimap::after {
+            content: '';
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background-color: #ff0000;
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .compass {
+            width: 80px;
+            height: 30px;
+            background-color: rgba(0, 0, 0, 0.7);
+            border: 1px solid #4CAF50;
+            border-radius: 15px;
+            position: relative;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+        }
+
+        .ammo-counter {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 18px;
+            font-weight: bold;
+            color: #ffffff;
+        }
+
+        .ammo-current {
+            color: #ffffff;
+            margin-right: 5px;
+        }
+
+        .ammo-total {
+            color: #888888;
+        }
+
+        .ability-icon {
+            width: 40px;
+            height: 40px;
+            background-color: rgba(76, 175, 80, 0.3);
+            border: 2px solid #4CAF50;
+            border-radius: 8px;
+            margin: 0 auto;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+        }
+
+        .cooldown-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: conic-gradient(rgba(0, 0, 0, 0.7) 70%, transparent 70%);
+            border-radius: 6px;
+        }
+
+        .status-icon {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .poison {
+            background: radial-gradient(circle, #9C27B0, #4A148C);
+        }
+
+        .burn {
+            background: radial-gradient(circle, #FF5722, #BF360C);
+        }
+
+        .shield {
+            background: radial-gradient(circle, #03A9F4, #0277BD);
+        }
+
+        .interaction-prompt {
+            background-color: rgba(0, 0, 0, 0.7);
+            border: 1px solid #4CAF50;
+            border-radius: 5px;
+            padding: 5px;
+            display: inline-block;
+        }
+
+        .key {
+            background-color: #333;
+            color: #fff;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-weight: bold;
+            margin-right: 5px;
+        }
+
+        .notification {
+            background-color: rgba(0, 0, 0, 0.7);
+            border-left: 3px solid #4CAF50;
+            padding: 5px 10px;
+            border-radius: 3px;
+            text-align: left;
+            font-size: 12px;
+        }
+
+        .hud-category {
+            font-weight: bold;
+            color: #4CAF50;
+            text-transform: uppercase;
+            font-size: 12px;
+            margin-bottom: 5px;
+        }
+
+        .hud-description {
+            font-size: 11px;
+            color: #b0b0b0;
+        }
+
+        .legend {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: rgba(30, 30, 40, 0.7);
+            border-radius: 8px;
+            border: 1px solid rgba(76, 175, 80, 0.2);
+        }
+
+        .legend h3 {
+            color: #4CAF50;
+            margin-bottom: 10px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .legend-color {
+            width: 20px;
+            height: 20px;
+            margin-right: 10px;
+            border-radius: 4px;
+        }
+
+        .category-1 { background-color: rgba(255, 0, 0, 0.3); }
+        .category-2 { background-color: rgba(0, 0, 255, 0.3); }
+        .category-3 { background-color: rgba(255, 215, 0, 0.3); }
+        .category-4 { background-color: rgba(76, 175, 80, 0.3); }
+        .category-5 { background-color: rgba(156, 39, 176, 0.3); }
+        .category-6 { background-color: rgba(255, 152, 0, 0.3); }
+        .category-7 { background-color: rgba(3, 169, 244, 0.3); }
+        .category-8 { background-color: rgba(233, 30, 99, 0.3); }
+    </style>
+</head>
+<body>
+    <h1>Game HUD Components Table</h1>
+    
+    <div class="container">
+        <div class="description">
+            <p>This table showcases 100 different HUD components found in video games, organized by category. Each cell represents a different UI element that players interact with during gameplay.</p>
+        </div>
+
+        <table id="hudTable">
+            <thead>
+                <tr>
+                    <th>Core Player Status</th>
+                    <th>Combat Information</th>
+                    <th>Navigation</th>
+                    <th>Inventory Management</th>
+                    <th>Vehicle HUD</th>
+                    <th>Contextual Elements</th>
+                    <th>Game State</th>
+                    <th>Advanced HUD</th>
+                    <th>Visual Indicators</th>
+                    <th>Interactive Elements</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Row 1 -->
+                <tr>
+                    <td>
+                        <div class="hud-category">Health</div>
+                        <div class="health-bar">
+                            <div class="health-fill"></div>
+                        </div>
+                        <div class="hud-description">Visual health representation</div>
+                    </td>
+                    <td>
+                        <div class="hud-category">Ammo</div>
+                        <div class="ammo-counter">
+                            <span class="ammo-current">30</span>
+                            <span class="ammo-total">/ 120</span>
+                        </div>
+                        <div class="hud-description">Current and reserve ammo</div>
+                    </td>
+                    <td>
+                        <div class="hud-category">Minimap</div>
+                        <div class="minimap"></div>
+                        <div class="hud-description">Surrounding area overview</div>
+                    </td>
+                    <td>
+                        <div class="hud-category">Quick Slots</div>
+                        <div style="display: flex; justify-content: space-around;">
+                            <div class="ability-icon">1</div>
+                            <div class="ability-icon">2</div>
+                            <div class="ability-icon">3</div>
+                        </div>
+                        <div class="hud-description">Quick access items</div>
+                    </td>
+                    <td>
+                        <div class="hud-category">Vehicle Health</div>
+                        <div class="health-bar">
+                            <div class="health-fill" style="width: 50%;"></div>
+                        </div>
+                        <div class="hud-description">Vehicle condition</div>
+                    </td>
+                    <td>
+                        <div class="hud-category">Interaction</div>
+                        <div class="interaction-prompt">
+                            <span class="key">E</span> Open
+                        </div>
+                        <div class="hud-description">Action prompt</div>
+                    </td>
+                    <td>
+                        <div class="hud-category">Score</div>
+                        <div style="font-size: 24px; font-weight: bold;">2,450</div>
+                        <div class="hud-description">Player score</div>
+                    </td>
+                    <td>
+                        <div class="hud-category">Diegetic UI</div>
+                        <div style="font-style: italic;">Ammo on weapon</div>
+                        <div class="hud-description">In-world UI elements</div>
+                    </td>
+                    <td>
+                        <div class="hud-category">Hit Marker</div>
+                        <div style="font-size: 24px; color: #ff0000;">✕</div>
+                        <div class="hud-description">Successful hit indicator</div>
+                    </td>
+                    <td>
+                        <div class="hud-category">Loot Prompt</div>
+                        <div class="interaction-prompt">
+                            <span class="key">F</span> Take
+                        </div>
+                        <div class="hud-description">Item collection prompt</div>
+                    </td>
+                </tr>
+                
+                <!-- Row 2 -->
+                <tr>
+                    <td>
+                        <div class="hud-category">Shield/Armor</div>
+                        <div class="mana-bar">
+                            <div class="mana-fill"></div>
+                        </div>
+                        <div class="hud-description">Protective layer status</div>
+                    </td>
+                    <td>
+                        <div class="hud-category">Weapon Icon</div>
+                        <div class="ability-icon" style="background-color: rgba(255, 100, 0, 0.3); border-color: #ff6400;">
+                            🔫
+                        </div>
+                        <div class="hud-description">Equipped weapon</div>
+                    </td>
+                    <td>
+                        <div class="hud-category">Compass</div>
+                        <div class="compass">N</div>
+                        <div class="hud-description">Direction indicator</div>
+                    </td>
+                    <td>
+                        <div class="hud-category">Equipment Slots</div>
+                        <div style="display: flex; justify-content: space-around;">
+                            <div class="ability-icon" style="width: 25px; height: 25px;">⛑</div>
+                            <div class="ability-icon" style="width: 25px; height: 25px;">🛡</div>
+                            <div class="ability-icon" style="width: 25px; height: 25px;">💍</div>
+                        </div>
+                        <div class="hud-description">Equipped gear</div>
+                    </td>
+                    <td>
+                        <div class="hud-category">Speedometer</div>
+                        <div style="font-size: 20px; font-weight: bold;">85 KPH</div>
+                        <div class="hud-description">Vehicle speed</div>
+                    </td>
+                    <td>
+                        <div class="hud-category">Stealth Meter</div>
+                        <div class="health-bar" style="height: 10px;">
+                            <div class="health-fill" style="width: 30%; background: linear-gradient(90deg, #4CAF50, #8BC34A);"></div>
+                        </div>
+                        <div class="hud-description">Visibility level</div>
+                    </td>
+                    <td>
+                        <div class="hud-category">Time Limit</div>
+                        <div style="font-size: 20px; font-weight: bold; color: #ff6400;">05:42</div>
+                        <div class="hud-description">Remaining time</div>
+                    </td>
+                    <td>
+                        <div class="hud-category">Dynamic HUD</div>
+                        <div style="font-style: italic;">Context-sensitive UI</div>
+                        <div class="hud-description">Adaptive interface</div>
+                    </td>
+                    <td>
+                        <div class="hud-category">Critical Hit</div>
+                        <div style="font-size: 20px; color: #ffcc00;">CRITICAL!</div>
+                        <div class="hud-description">Critical strike indicator</div>
+                    </td>
+                    <td>
+                        <div class="hud-category">Dialogue Choice</div>
+                        <div style="display: flex; flex-direction: column; align-items: center;">
+                            <div>1. Yes</div>
+                            <div>2. No</div>
+                        </div>
+                        <div class="hud-description">Conversation options</div>
+                    </td>
+                </tr>
+                
+                <!-- Row 3 -->
+                <tr>
+                    <td>
+                        <div class="hud-category">Stamina</div>
+                        <div class="health-bar" style="height: 15px;">
+                            <div class="health-fill" style="width: 85%; background: linear-gradient(90deg, #8BC34A, #CDDC39);"></div>
+                        </div>
+                        <div class="hud-description">Energy for actions</div>
+                    </td>
+                    <td>
+                        <div class="hud-category">Fire Mode</div>
+                        <div style="font-size: 18px; font-weight: bold;">AUTO</div>
+                        <div class="hud-description">Weapon firing mode</div>
+                    </td>
+                    <td>
+                        <div class="hud-category">Objective Marker</div>
+                        <div style="font-size: 24px; color: #ffcc00;">▼</div>
+                        <div class="hud-description">Goal direction</div>
+                    </td>
+                    <td>
+                        <div class="hud-category">Character Portrait</div>
+                        <div style="width: 50px; height: 50px; background-color: #555; border-radius: 50%; margin: 0 auto;"></div>
+                        <div class="hud-description">Player character image</div>
+                    </td>
+                    <td>
+                        <div class="hud-category">Fuel Gauge</div>
+                        <div class="health-bar" style="height: 15px;">
+                            <div class="health-fill" style="width: 65%; background: linear-gradient(90deg, #FF9800, #FFC107);"></div>
+                        </div>
+                        <div class="hud-description">Remaining fuel</div>
+                    </td>
+                    <td>
+                        <div class="hud-category">Cover Indicator</div>
+                        <div style="font-size: 20px; color: #4CAF50;">🛡</div>
+                        <div class="hud-description">Cover status</div>
+                    </td>
+                    <td>
+                        <div class="hud-category">Round Indicator</div>
+                        <div style="font-size: 18px; font-weight: bold;">Round 3/5</div>
+                        <div class="hud-description">Current round</div>
+                    </td>
+                    <td>
+                        <div class="hud-category">Objective Pathing</div>
+                        <div style="font-style: italic;">Visual trail to goal</div>
+                        <div class="hud-description">Route guidance</div>
+                    </td>
+                    <td>
+                        <div class="hud-category">Damage Numbers</div>
+                        <div style="font-size: 18px; color: #ff0000;">-45</div>
+                        <div class="hud-description">Damage dealt/received</div>
+                    </td>
+                    <td>
+                        <div class="hud-category">Crafting Queue</div>
+                        <div style="display: flex; align-items: center;">
+                            <div style="margin-right: 5px;">🔨</div>
+                            <div class="health-bar" style="width: 60px; height: 8px;">
+                                <div class="health-fill" style="width: 40%;"></div>
+                            </div>
+                        </div>
+                        <div class="hud-description">Item creation progress</div>
+                    </td>
+                </tr>
+                
+                <!-- Row 4 -->
+                <tr>
+                    <td>
+                        <div class="hud-category">Mana/Magic</div>
+                        <div class="mana-bar">
+                            <div class="mana-fill"></div>
+                        </div>
+                        <div class="hud-description">Spell-casting resource</div>
+                    </td>
+                    <td>
+                        <div class="hud-category">Reload Indicator</div>
+                        <div style="display: flex; flex-direction: column; align-items: center;">
+                            <div style="margin-bottom: 5px;">RELOADING</div>
+                            <div class="health-bar" style="width: 80px; height: 8px;">
+                                <div class="health-fill" style="width: 60%;"></div>
+                            </div>
+                        </div>
+                        <div class="hud-description">Reload progress</div>
+                    </td>
+                    <td>
+                        <div class="hud-category">Objective Text</div>
+                        <div style="font-size: 12px; text-align: left;">Reach the extraction point</div>
+                        <div class="hud-description">Current goal description</div>
+                    </td>
+                    <td>
+                        <div class="hud-category">Party Status</div>
+                        <div style="display: flex; justify-content: space-around;">
+                            <div>
+                                <div class="health-bar" style="width: 40px; height: 6px;">
+                                    <div class="health-fill" style="width: 80%;"></div>
+                                </div>
+                                <div style="font-size: 10px;">Ally 1</div>
+                            </div>
+                            <div>
+                                <div class="health-bar" style="width: 40px; height: 6px;">
+                                    <div class="health-fill" style="width: 50%;"></div>
+                                </div>
+                                <div style="font-size: 10px;">Ally 2</div>
+                            </div>
+                        </div>
+                        <div class="hud-description">Teammate condition</div>
+                    </td>
+                    <td>
+                        <div class="hud-category">Vehicle Weapons</div>
+                        <div class="ammo-counter">
+                            <span class="ammo-current">50</span>
+                            <span class="ammo-total">/ ∞</span>
+                        </div>
+                        <div class="hud-description">Mounted weapon ammo</div>
+                    </td>
+                    <td>
+                        <div class="hud-category">Sound Meter</div>
+                        <div class="health-bar" style="height: 10px;">
+                            <div class="health-fill" style="width: 20%; background: linear-gradient(90deg, #2196F3, #03A9F4);"></div>
+                        </div>
+                        <div class="hud-description">Noise level</div>
+                    </td>
+                    <td>
+                        <div class="hud-category">K/D Ratio</div>
+                        <div style="font-size: 18px; font-weight: bold;">2.45</div>
+                        <div class="hud-description">Kill/Death ratio</div>
+                    </td>
+                    <td>
+                        <div class="hud-category">Resource Indicator</div>
+                        <div style="display: flex; align-items: center;">
+                            <div style="margin-right: 5px;">⛏</div>
+                            <div>+10 Iron</div>
+                        </div>
+                        <div class="hud-description">Material collection</div>
+                    </td>
+                    <td>
+                        <div class="hud-category">Lock-On</div>
+                        <div style="font-size: 24px; color: #ff0000;">⌖</div>
+                        <div class="hud-description">Target locked indicator</div>
+                    </td>
+                    <td>
+                        <div class="hud-category">QTE Prompt</div>
+                        <div style="font-size: 24px; color: #ffcc00;">⬆</div>
+                        <div class="hud-description">Quick time event</div>
+                    </td>
+                </tr>
+                
+                <!-- Row 5 -->
+                <tr>
+                    <td>
+                        <div class="hud-category">Oxygen</div>
+                        <div class="mana-bar" style="height: 12px;">
+                            <div class="mana-fill" style="width: 40%; background: linear-gradient(90deg, #00BCD4, #E0F7FA);"></div>
+                        </div>
+                        <div class="hud-description">Breathing capacity</div>
+                    </td>
+                    <td>
+                        <div class="hud-category">Ability Icons</div>
+                        <div style="display: flex; justify-content: space-around;">
+                            <div class="ability-icon" style="background-color: rgba(255, 0, 0, 0.3); border-color: #ff0000;">
+                                🔥
+                            </div>
+                            <div class="ability-icon" style="background-color: rgba(0, 0, 255, 0.3); border-color: #0000ff;">
+                                ❄
+                            </div>
+                            <div class="ability-icon" style="background-color: rgba(0, 255, 0, 0.3); border-color: #00ff00;">
+                                ⚡
+                            </div>
+                        </div>
+                        <div class="hud-description">Special abilities</div>
+                    </td>
+                    <td>
+                        <div class="hud-category">Waypoint Marker</div>
+                        <div style="font-size: 20px; color: #4CAF50;">⚑</div>
+                        <div class="hud-description">Custom map marker</div>
+                    </td>
+                    <td>
+                        <div class="hud-category">Pet Status</div>
+                        <div style="display: flex; align-items: center; justify-content: center;">
+                            <div style="margin-right: 10px; font-size: 20px;">🐕</div>
+                            <div class="health-bar" style="width: 60px; height: 6px;">
+                                <div class="health-fill" style="width: 90%;"></div>
+                            </div>
+                        </div>
+                        <div class="hud-description">Companion condition</div>
+                    </td>
+                    <td>
+                        <div class="hud-category">Boost Meter</div>
+                        <div class="health-bar" style="height: 15px;">
+                            <div class="health-fill" style="width: 100%; background: linear-gradient(90deg, #673AB7, #9C27B0);"></div>
+                        </div>
+                        <div class="hud-description">Boost/ability charge</div>
+                    </td>
+                    <td>
+                        <div class="hud-category">Climbing Progress</div>
+                        <div style="display: flex; flex-direction: column; align-items: center;">
+                            <div style="margin-bottom: 5px;">25m / 100m</div>
+                            <div class="health-bar" style="width: 80px; height: 8px;">
+                                <div class="health-fill" style="width: 25%;"></div>
+                            </div>
+                        </div>
+                        <div class="hud-description">Climbing height</div>
+                    </td>
+                    <td>
+                        <div class="hud-category">Team Score</div>
+                        <div style="display: flex; justify-content: space-around;">
+                            <div>Your Team: 45</div>
+                            <div>Enemy: 32</div>
+                        </div>
+                        <div class="hud-description">Team points</div>
+                    </td>
+                    <td>
+                        <div class="hud-category">Environmental Clues</div>
+                        <div style="font-style: italic;">Interactive highlights</div>
+                        <div class="hud-description">Contextual hints</div>
+                    </td>
+                    <td>
+                        <div class="hud-category">Aim Down Sights</div>
+                        <div style="font-size: 20px;">⊕</div>
+                        <div class="hud-description">ADS reticle change</div>
+                    </td>
+                    <td>
+                        <div class="hud-category">Talk Icon</div>
+                        <div style="font-size: 20px; color: #4CAF50;">💬</div>
+                        <div class="hud-description">NPC conversation</div>
+                    </td>
+                </tr>
+                
+                <!-- Row 6 -->
+                <tr>
+                    <td>
+                        <div class="hud-category">Hunger Meter</div>
+                        <div class="health-bar" style="height: 12px;">
+                            <div class="health-fill" style="width: 70%; background: linear-gradient(90deg, #FF9800, #FFC107);"></div>
+                        </div>
+                        <div class="hud-description">Food level</div>
+                    </td>
+                    <td>
+                        <div class="hud-category">Cooldown Timers</div>
+                        <div style="display: flex; justify-content: space-around;">
+                            <div class="ability-icon">
+                                Q
+                                <div class="cooldown-overlay"></div>
+                            </div>
+                            <div class="ability-icon">
+                                E
+                            </div>
+                            <div class="ability-icon">
+                                R
+                                <div class="cooldown-overlay" style="background: conic-gradient(rgba(0, 0, 0, 0.7) 30%, transparent 30%);"></div>
+                            </div>
+                        </div>
+                        <div class="hud-description">Ability readiness</div>
+                    </td>
+                    <td>
+                        <div class="hud-category">Quest Log</div>
+                        <div style="font-size: 18px; color: #ffcc00;">!</div>
+                        <div class="hud-description">Active quests</div>
+                    </td>
+                    <td>
+                        <div class="hud-category">Inventory Access</div>
+                        <div class="interaction-prompt">
+                            <span class="key">I</span> Inventory
+                        </div>
+                        <div class="hud-description">Open inventory</div>
+                    </td>
+                    <td>
+                        <div class="hud-category">Landing Gear</div>
+                        <div style="font-size: 16px; font-weight: bold;">GEAR DOWN</div>
+                        <div class="hud-description">Landing status</div>
+                    </td>
+                    <td>
+                        <div class="hud-category">Swimming Depth</div>
+                        <div style="font-size: 16px;">-15m</div>
+                        <div class="hud-description">Underwater depth</div>
+                    </td>
+                    <td>
+                        <div class="hud-category">Ping/Latency</div>
+                        <div style="font-size: 16px;">45ms</div>
+                        <div class="hud-description">Connection quality</div>
+                    </td>
+                    <td>
+                        <div class="hud-category">Accessibility</div>
+                        <div style="font-style: italic;">High contrast mode</div>
+                        <div class="hud-description">Visual assistance</div>
+                    </td>
+                    <td>
+                        <div class="hud-category">Recoil Indicator</div>
+                        <div style="font-size: 20px;">↕</div>
+                        <div class="hud-description">Weapon kickback</div>
+                    </td>
+                    <td>
+                        <div class="hud-category">Crouch Indicator</div>
+                        <div style="font-size: 16px;">CROUCHED</div>
+                        <div class="hud-description">Player stance</div>
+                    </td>
+                </tr>
+                
+                <!-- Row 7 -->
+                <tr>
+                    <td>
+                        <div class="hud-category">Thirst Meter</div>
+                        <div class="health-bar" style="height: 12px;">
+                            <div class="health-fill" style="width: 50%; background: linear-gradient(90deg, #03A9F4, #29B6F6);"></div>
+                        </div>
+                        <div class="hud-description">Hydration level</div>
+                    </td>
+                    <td>
+                        <div class="hud-category">Grenade Count</div>
+                        <div style="display: flex; align-items: center; justify-content: center;">
+                            <div style="margin-right: 10px; font-size: 20px;">💣</div>
+                            <div style="font-size: 18px; font-weight: bold;">2</div>
+                        </div>
+                        <div class="hud-description">Throwable items</div>
+                    </td>
+                    <td>
+                        <div class="hud-category">Sub-Objectives</div>
+                        <div style="text-align: left; font-size: 12px;">
+                            <div>☐ Find keycard</div>
+                            <div>☑ Disable security</div>
+                        </div>
+                        <div class="hud-description">Task checklist</div>
+                    </td>
+                    <td>
+                        <div class="hud-category">Quick Slot Highlight</div>
+                        <div style="display: flex; justify-content: space-around;">
+                            <div class="ability-icon" style="border-color: #fff; box-shadow: 0 0 10px #fff;">1</div>
+                            <div class="ability-icon">2</div>
+                            <div class="ability-icon">3</div>
+                        </div>
+                        <div class="hud-description">Selected slot</div>
+                    </td>
+                    <td>
+                        <div class="hud-category">Vehicle Systems</div>
+                        <div style="display: flex; justify-content: space-around; font-size: 12px;">
+                            <div>ENG: OK</div>
+                            <div>WNG: DMG</div>
+                            <div>TIR: OK</div>
+                        </div>
+                        <div class="hud-description">System status</div>
+                    </td>
+                    <td>
+                        <div class="hud-category">Grappling Hook</div>
+                        <div style="font-size: 20px;">⚓</div>
+                        <div class="hud-description">Grappling indicator</div>
+                    </td>
+                    <td>
+                        <div class="hud-category">FPS Counter</div>
+                        <div style="font-size: 16px;">60 FPS</div>
+                        <div class="hud-description">Frame rate</div>
+                    </td>
+                    <td>
+                        <div class="hud-category">Customizable HUD</div>
+                        <div style="font-style: italic;">User-adjustable UI</div>
+                        <div class="hud-description">Personalized interface</div>
+                    </td>
+                    <td>
+                        <div class="hud-category">Spread Indicator</div>
+                        <div style="font-size: 20px;">⊕</div>
+                        <div class="hud-description">Accuracy indicator</div>
+                    </td>
+                    <td>
+                        <div class="hud-category">Prone Indicator</div>
+                        <div style="font-size: 16px;">PRONE</div>
+                        <div class="hud-description">Player stance</div>
+                    </td>
+                </tr>
+                
+                <!-- Row 8 -->
+                <tr>
+                    <td>
+                        <div class="hud-category">Temperature</div>
+                        <div style="display: flex; align-items: center; justify-content: center;">
+                            <div style="margin-right: 10px; font-size: 20px;">🌡</div>
+                            <div style="font-size: 18px; font-weight: bold;">-5°C</div>
+                        </div>
+                        <div class="hud-description">Environmental temp</div>
+                    </td>
+                    <td>
+                        <div class="hud-category">Melee Weapon</div>
+                        <div style="display: flex; align-items: center; justify-content: center;">
+                            <div style="margin-right: 10px; font-size: 20px;">⚔</div>
+                            <div style="font-size: 16px;">Charged</div>
+                        </div>
+                        <div class="hud-description">Melee status</div>
+                    </td>
+                    <td>
+                        <div class="hud-category">Distance to Objective</div>
+                        <div style="font-size: 16px;">150m</div>
+                        <div class="hud-description">Goal distance</div>
+                    </td>
+                    <td>
+                        <div class="hud-category">Currency Display</div>
+                        <div style="font-size: 18px; font-weight: bold; color: #FFD700;">$1,250</div>
+                        <div class="hud-description">Available money</div>
+                    </td>
+                    <td>
+                        <div class="hud-category">Horse Stamina</div>
+                        <div class="health-bar" style="height: 12px;">
+                            <div class="health-fill" style="width: 75%; background: linear-gradient(90deg, #8BC34A, #CDDC39);"></div>
+                        </div>
+                        <div class="hud-description">Mount energy</div>
+                    </td>
+                    <td>
+                        <div class="hud-category">Map Ping</div>
+                        <div style="font-size: 20px; color: #ff0000;">📍</div>
+                        <div class="hud-description">Location marker</div>
+                    </td>
+                    <td>
+                        <div class="hud-category">Notification Feed</div>
+                        <div class="notification">PlayerX eliminated PlayerY</div>
+                        <div class="hud-description">Game events</div>
+                    </td>
+                    <td>
+                        <div class="hud-category">HUD Opacity</div>
+                        <div style="font-style: italic;">Transparency control</div>
+                        <div class="hud-description">UI visibility</div>
+                    </td>
+                    <td>
+                        <div class="hud-category">Combo Counter</div>
+                        <div style="font-size: 20px; color: #ffcc00;">5x</div>
+                        <div class="hud-description">Hit combo</div>
+                    </td>
+                    <td>
+                        <div class="hud-category">Status Effect</div>
+                        <div class="status-icon poison"></div>
+                        <div class="hud-description">Active debuff</div>
+                    </td>
+                </tr>
+                
+                <!-- Row 9 -->
+                <tr>
+                    <td>
+                        <div class="hud-category">Radiation</div>
+                        <div class="health-bar" style="height: 12px;">
+                            <div class="health-fill" style="width: 15%; background: linear-gradient(90deg, #9C27B0, #E1BEE7);"></div>
+                        </div>
+                        <div class="hud-description">Radiation level</div>
+                    </td>
+                    <td>
+                        <div class="hud-category">Throwing Knife</div>
+                        <div style="display: flex; align-items: center; justify-content: center;">
+                            <div style="margin-right: 10px; font-size: 20px;">🗡</div>
+                            <div style="font-size: 18px; font-weight: bold;">3</div>
+                        </div>
+                        <div class="hud-description">Throwable count</div>
+                    </td>
+                    <td>
+                        <div class="hud-category">Location Name</div>
+                        <div style="font-size: 16px; font-style: italic;">Downtown District</div>
+                        <div class="hud-description">Current area</div>
+                    </td>
+                    <td>
+                        <div class="hud-category">XP Bar</div>
+                        <div class="xp-bar">
+                            <div class="xp-fill"></div>
+                        </div>
+                        <div class="hud-description">Experience progress</div>
+                    </td>
+                    <td>
+                        <div class="hud-category">Flight Mode</div>
+                        <div style="font-size: 16px; font-weight: bold;">FLIGHT MODE</div>
+                        <div class="hud-description">Aircraft status</div>
+                    </td>
+                    <td>
+                        <div class="hud-category">Warning Alert</div>
+                        <div style="font-size: 20px; color: #ff0000; animation: blink 1s infinite;">⚠</div>
+                        <div class="hud-description">Critical warning</div>
+                    </td>
+                    <td>
+                        <div class="hud-category">Pause Indicator</div>
+                        <div style="font-size: 18px; font-weight: bold;">PAUSED</div>
+                        <div class="hud-description">Game paused</div>
+                    </td>
+                    <td>
+                        <div class="hud-category">HUD Scaling</div>
+                        <div style="font-style: italic;">Size adjustment</div>
+                        <div class="hud-description">Interface size</div>
+                    </td>
+                    <td>
+                        <div class="hud-category">Status Effect</div>
+                        <div class="status-icon burn"></div>
+                        <div class="hud-description">Active debuff</div>
+                    </td>
+                    <td>
+                        <div class="hud-category">Status Effect</div>
+                        <div class="status-icon shield"></div>
+                        <div class="hud-description">Active buff</div>
+                    </td>
+                </tr>
+                
+                <!-- Row 10 -->
+                <tr>
+                    <td>
+                        <div class="hud-category">Status Effects</div>
+                        <div style="display: flex; justify-content: space-around;">
+                            <div class="status-icon poison"></div>
+                            <div class="status-icon burn"></div>
+                            <div class="status-icon shield"></div>
+                        </div>
+                        <div class="hud-description">Active effects</div>
+                    </td>
+                    <td>
+                        <div class="hud-category">Weapon Name</div>
+                        <div style="font-size: 14px; font-weight: bold;">Assault Rifle MK7</div>
+                        <div class="hud-description">Equipped weapon</div>
+                    </td>
+                    <td>
+                        <div class="hud-category">Pathfinding</div>
+                        <div style="font-size: 20px;">→→→</div>
+                        <div class="hud-description">Route indicator</div>
+                    </td>
+                    <td>
+                        <div class="hud-category">Level Indicator</div>
+                        <div style="font-size: 20px; font-weight: bold; color: #FFD700;">LVL 15</div>
+                        <div class="hud-description">Player level</div>
+                    </td>
+                    <td>
+                        <div class="hud-category">Tachometer</div>
+                        <div style="font-size: 16px;">4,500 RPM</div>
+                        <div class="hud-description">Engine speed</div>
+                    </td>
+                    <td>
+                        <div class="hud-category">Saving Indicator</div>
+                        <div style="display: flex; align-items: center; justify-content: center;">
+                            <div style="margin-right: 10px; font-size: 20px; animation: rotate 2s linear infinite;">💾</div>
+                            <div>Saving...</div>
+                        </div>
+                        <div class="hud-description">Game saving</div>
+                    </td>
+                    <td>
+                        <div class="hud-category">Achievement</div>
+                        <div class="notification">Achievement Unlocked: First Blood</div>
+                        <div class="hud-description">Trophy earned</div>
+                    </td>
+                    <td>
+                        <div class="hud-category">Voice Chat</div>
+                        <div style="display: flex; align-items: center; justify-content: center;">
+                            <div style="margin-right: 10px; font-size: 20px;">🎤</div>
+                            <div>PlayerX speaking</div>
+                        </div>
+                        <div class="hud-description">Communication</div>
+                    </td>
+                    <td>
+                        <div class="hud-category">New Item</div>
+                        <div class="notification">New Item: Legendary Sword</div>
+                        <div class="hud-description">Item acquired</div>
+                    </td>
+                    <td>
+                        <div class="hud-category">Level Up</div>
+                        <div style="font-size: 18px; color: #FFD700; font-weight: bold;">LEVEL UP!</div>
+                        <div class="hud-description">Level gained</div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="legend">
+            <h3>HUD Categories</h3>
+            <div class="legend-item">
+                <div class="legend-color category-1"></div>
+                <div>Core Player Status & Survival - Essential player information</div>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color category-2"></div>
+                <div>Combat & Action Information - Battle-related elements</div>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color category-3"></div>
+                <div>Navigation & Objectives - Directional and goal indicators</div>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color category-4"></div>
+                <div>Character & Inventory Management - Equipment and items</div>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color category-5"></div>
+                <div>Vehicle & Mount HUDs - Transportation interfaces</div>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color category-6"></div>
+                <div>Contextual & Interactive Elements - Situation-dependent prompts</div>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color category-7"></div>
+                <div>Game State & System Information - Overall game status</div>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color category-8"></div>
+                <div>Modern & Advanced HUD Elements - Contemporary UI features</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Add interactivity to the table
+        document.addEventListener('DOMContentLoaded', function() {
+            const cells = document.querySelectorAll('td');
+            
+            cells.forEach(cell => {
+                cell.addEventListener('click', function() {
+                    // Create a popup with more information
+                    const category = this.querySelector('.hud-category').textContent;
+                    const description = this.querySelector('.hud-description').textContent;
+                    
+                    alert(`${category}\n\n${description}\n\nThis is a common HUD element found in many games.`);
+                });
+                
+                // Add hover effect
+                cell.addEventListener('mouseenter', function() {
+                    this.style.transform = 'scale(1.02)';
+                    this.style.boxShadow = '0 0 15px rgba(76, 175, 80, 0.5)';
+                });
+                
+                cell.addEventListener('mouseleave', function() {
+                    this.style.transform = 'scale(1)';
+                    this.style.boxShadow = 'none';
+                });
+            });
+            
+            // Animate health/mana/xp bars
+            const bars = document.querySelectorAll('.health-fill, .mana-fill, .xp-fill');
+            bars.forEach(bar => {
+                const width = bar.style.width;
+                bar.style.width = '0%';
+                setTimeout(() => {
+                    bar.style.width = width;
+                }, 100);
+            });
+        });
+    </script>
+
+    <style>
+        @keyframes blink {
+            0% { opacity: 1; }
+            50% { opacity: 0.3; }
+            100% { opacity: 1; }
+        }
+        
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</body>
+</html>
